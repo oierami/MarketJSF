@@ -1,0 +1,26 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+  <title>Saioa hasi</title>
+  <h:outputStylesheet library="css" name="estiloak.css"/>
+</h:head>
+<h:body>
+  <div class="orria">
+    <h2>Saioa hasi</h2>
+    <h:form>
+      <h:messages styleClass="mezuak" infoClass="mezu-ona" errorClass="mezu-txarra"/>
+      <h:panelGrid columns="2" styleClass="formularioa" columnClasses="zutabe-1,zutabe-2">
+        <h:outputLabel value="Emaila"/>
+        <h:inputText value="#{saioaHasi.email}" required="true"/>
+
+        <h:outputLabel value="Pasahitza"/>
+        <h:inputSecret value="#{saioaHasi.pasahitza}" required="true"/>
+      </h:panelGrid>
+
+      <h:commandButton value="Saioa hasi" action="#{saioaHasi.hasi}" styleClass="botoia"/>
+      <h:button value="Erregistratu" outcome="erregistratu" styleClass="botoia botoia-bigarrena"/>
+      <h:button value="Itxi" outcome="index" styleClass="botoia botoia-bigarrena"/>
+    </h:form>
+  </div>
+</h:body>
+</html>

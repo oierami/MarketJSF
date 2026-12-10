@@ -1,0 +1,34 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+  <title>Erregistratu</title>
+  <h:outputStylesheet library="css" name="estiloak.css"/>
+</h:head>
+<h:body>
+  <div class="orria">
+    <h2>Erregistratu</h2>
+    <h:form>
+      <h:messages styleClass="mezuak" infoClass="mezu-ona" errorClass="mezu-txarra"/>
+      <h:panelGrid columns="2" styleClass="formularioa" columnClasses="zutabe-1,zutabe-2">
+        <h:outputLabel value="Emaila"/>
+        <h:inputText value="#{erregistratu.email}" required="true"/>
+
+        <h:outputLabel value="Izena"/>
+        <h:inputText value="#{erregistratu.izena}" required="true"/>
+
+        <h:outputLabel value="Pasahitza"/>
+        <h:inputSecret value="#{erregistratu.pasahitza}" required="true">
+          <f:validateLength minimum="4"/>
+        </h:inputSecret>
+
+        <h:outputLabel value="Pasahitza errepikatu"/>
+        <h:inputSecret value="#{erregistratu.pasahitza2}" required="true"/>
+      </h:panelGrid>
+
+      <h:commandButton value="Erregistratu" action="#{erregistratu.erregistratu}" styleClass="botoia"/>
+      <h:button value="Itxi" outcome="index" styleClass="botoia botoia-bigarrena"/>
+    </h:form>
+  </div>
+</h:body>
+</html>

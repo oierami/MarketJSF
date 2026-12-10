@@ -1,0 +1,25 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+  <title>Market</title>
+  <h:outputStylesheet library="css" name="estiloak.css"/>
+</h:head>
+<h:body>
+  <div class="orria">
+    <h2>Market</h2>
+    <h:form>
+      <h:messages styleClass="mezuak" infoClass="mezu-ona" errorClass="mezu-txarra"/>
+      <h:panelGroup rendered="#{saioa.logeatuta}">
+        <p>Kaixo, <b>#{saioa.izena}</b> (#{saioa.email})</p>
+      </h:panelGroup>
+      <div class="menua">
+        <h:commandButton value="Eskaintza sortu" action="eskaintzaSortu" rendered="#{saioa.logeatuta}" styleClass="botoia"/>
+        <h:commandButton value="Eskaintzak kontsultatu" action="eskaintzaKontsultatu" styleClass="botoia"/>
+        <h:commandButton value="Saioa hasi" action="saioaHasi" rendered="#{not saioa.logeatuta}" styleClass="botoia"/>
+        <h:commandButton value="Erregistratu" action="erregistratu" rendered="#{not saioa.logeatuta}" styleClass="botoia"/>
+        <h:commandButton value="Saioa itxi" action="#{saioa.itxi}" rendered="#{saioa.logeatuta}" styleClass="botoia botoia-bigarrena"/>
+      </div>
+    </h:form>
+  </div>
+</h:body>
+</html>

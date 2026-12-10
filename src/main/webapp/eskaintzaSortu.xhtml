@@ -1,0 +1,50 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+      
+<f:metadata>
+  <f:viewAction action="#{saioa.requireLogin}"/>
+</f:metadata>
+
+<h:head>
+  <title>Sortu Eskaintza</title>
+  <h:outputStylesheet library="css" name="estiloak.css"/>
+</h:head>
+<h:body>
+  <div class="orria">
+    <h2>Eskaintza sortu</h2>
+    <h:form enctype="multipart/form-data">
+      <h:messages id="mezuak" styleClass="mezuak" infoClass="mezu-ona" errorClass="mezu-txarra"/>
+      <h:panelGrid columns="2" styleClass="formularioa" columnClasses="zutabe-1,zutabe-2">
+        <h:outputLabel value="Tituloa"/>
+        <h:inputText value="#{eskaintzaSortu.izenburua}" required="true"/>
+
+        <h:outputLabel value="Deskripzioa"/>
+        <h:inputTextarea value="#{eskaintzaSortu.deskribapena}"/>
+
+        <h:outputLabel value="Prezioa"/>
+        <h:inputText value="#{eskaintzaSortu.prezioa}" required="true"/>
+
+        <h:outputLabel value="Egoera"/>
+        <h:selectOneMenu value="#{eskaintzaSortu.egoera}">
+          <f:selectItem itemLabel="Berria" itemValue="0"/>
+          <f:selectItem itemLabel="Oso ondo" itemValue="1"/>
+          <f:selectItem itemLabel="Erabilia" itemValue="2"/>
+        </h:selectOneMenu>
+
+        <h:outputLabel value="Argitaratze eguna"/>
+        <p:datePicker id="data" value="#{eskaintzaSortu.argitaratzeData}"
+                      yearNavigator="true" pattern="yyyy/MM/dd" inline="false" required="true"
+                      style="width:100%" inputStyle="width:100%"/>
+
+        <h:outputLabel value="Argazkia"/>
+        <h:inputFile value="#{eskaintzaSortu.fitxategia}"/>
+      </h:panelGrid>
+
+      <h:commandButton value="Sortu Eskaintza" action="#{eskaintzaSortu.sortu}" styleClass="botoia"/>
+      <h:button value="Itxi" outcome="index" styleClass="botoia botoia-bigarrena"/>
+    </h:form>
+  </div>
+</h:body>
+</html>

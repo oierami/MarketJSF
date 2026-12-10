@@ -1,0 +1,60 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+  <title>Eskaintzak bilatu</title>
+  <h:outputStylesheet library="css" name="estiloak.css"/>
+</h:head>
+<h:body>
+  <div class="orria orria-zabala">
+    <h2>Eskaintzak kontsultatu</h2>
+    <h:form>
+      <h:messages styleClass="mezuak" infoClass="mezu-ona" errorClass="mezu-txarra"/>
+
+      <div class="bilatzailea">
+        <h:inputText value="#{eskaintzaKontsultatu.testua}"/>
+        <h:commandButton value="Bilatu" action="#{eskaintzaKontsultatu.bilatu}" styleClass="botoia"/>
+      </div>
+
+      <h:dataTable value="#{eskaintzaKontsultatu.eskaintzak}" var="e"
+                   styleClass="taula" headerClass="taula-goiburua"
+                   rowClasses="lerro-1,lerro-2">
+        <h:column><f:facet name="header">Tituloa</f:facet>#{e.title}</h:column>
+        <h:column><f:facet name="header">Prezioa</f:facet>#{e.price}</h:column>
+        <h:column><f:facet name="header">Argitaratze eguna</f:facet>
+          <h:outputText value="#{e.publicationDate}">
+            <f:convertDateTime pattern="yyyy/MM/dd"/>
+          </h:outputText>
+        </h:column>
+        <h:column>
+          <h:commandButton value="Ikusi" action="#{eskaintzaKontsultatu.ikusi(e)}" styleClass="botoia"/>
+        </h:column>
+      </h:dataTable>
+
+      <h:panelGrid columns="2" styleClass="xehetasunak"
+                   rendered="#{not empty eskaintzaKontsultatu.hautatutakoa}">
+        <h:outputText value="Tituloa"/>
+        <h:outputText value="#{eskaintzaKontsultatu.hautatutakoa.title}"/>
+        <h:outputText value="Deskripzioa"/>
+        <h:outputText value="#{eskaintzaKontsultatu.hautatutakoa.description}"/>
+        <h:outputText value="Prezioa"/>
+        <h:outputText value="#{eskaintzaKontsultatu.hautatutakoa.price}"/>
+        <h:outputText value="Egoera"/>
+        <h:outputText value="#{eskaintzaKontsultatu.hautatutakoa.status == 0 ? 'Berria' : (eskaintzaKontsultatu.hautatutakoa.status == 1 ? 'Oso ondo' : 'Erabilia')}"/>
+        <h:outputText value="Argitaratze eguna"/>
+        <h:outputText value="#{eskaintzaKontsultatu.hautatutakoa.publicationDate}">
+          <f:convertDateTime pattern="yyyy/MM/dd"/>
+        </h:outputText>
+
+        <h:outputText value="Argazkia" rendered="#{not empty eskaintzaKontsultatu.argazkia}"/>
+        <h:panelGroup rendered="#{not empty eskaintzaKontsultatu.argazkia}">
+          <img src="data:image/png;base64,#{eskaintzaKontsultatu.argazkia}"
+               alt="#{eskaintzaKontsultatu.hautatutakoa.title}"/>
+        </h:panelGroup>
+      </h:panelGrid>
+
+      <h:button value="Itxi" outcome="index" styleClass="botoia botoia-bigarrena"/>
+    </h:form>
+  </div>
+</h:body>
+</html>
