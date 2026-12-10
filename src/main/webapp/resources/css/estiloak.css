@@ -1,95 +1,334 @@
+/* =========================================================
+   Market · estiloak.css
+   Mantiene todos los nombres de clase que ya usan las páginas.
+   ========================================================= */
+
+:root {
+  --azul: #2d7ff9;
+  --azul-oscuro: #1b4fd8;
+  --violeta: #7c4dff;
+  --rosa: #ff6ec7;
+  --tinta: #1d2b44;
+  --gris: #6b7a90;
+  --linea: #e3e8f0;
+  --suave: #f3f7ff;
+  --ok: #1e8449;
+  --error: #c0392b;
+  --sombra: 0 24px 60px rgba(15, 25, 80, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+/* ---------- Fondo animado ---------- */
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: #f4f6f8;
-  color: #2c3e50;
   margin: 0;
-  padding: 32px 16px;
+  min-height: 100vh;
+  padding: 48px 16px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--tinta);
+  background: linear-gradient(135deg, #1e3c72, #2a5298 35%, var(--violeta) 70%, var(--rosa));
+  background-size: 300% 300%;
+  animation: fondo 20s ease infinite;
 }
 
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+body::before { width: 380px; height: 380px; top: -120px; left: -100px; background: #4facfe; }
+body::after  { width: 420px; height: 420px; bottom: -140px; right: -120px; background: var(--rosa); }
+
+@keyframes fondo {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Tarjeta principal ---------- */
 .orria {
-  max-width: 560px;
+  max-width: 580px;
   margin: 0 auto;
-  background: #ffffff;
-  padding: 24px 28px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  padding: 34px 38px 38px;
+  background: rgba(255, 255, 255, 0.93);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 22px;
+  box-shadow: var(--sombra);
+  animation: aparecer 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.orria-zabala { max-width: 820px; }
+.orria-zabala { max-width: 920px; }
 
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Títulos ---------- */
 .orria h2 {
-  margin: 0 0 16px 0;
-  color: #1f3a5f;
-  border-bottom: 2px solid #2d7ff9;
-  padding-bottom: 8px;
+  margin: 0 0 24px 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--azul);
+  background: linear-gradient(90deg, var(--azul), var(--violeta) 60%, var(--rosa));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Formularios */
-.formularioa { width: 100%; border-spacing: 0 8px; }
-.formularioa label { font-weight: 600; }
+.orria h2::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--azul), var(--rosa));
+}
+
+/* Saludo del usuario con sesión iniciada */
+.orria p {
+  margin: 0 0 18px 0;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #eef4ff, #f6efff);
+  border-left: 5px solid var(--violeta);
+  border-radius: 12px;
+  color: var(--tinta);
+}
+
+/* ---------- Formularios ---------- */
+.formularioa { width: 100%; border-spacing: 0 14px; }
+.formularioa label { font-weight: 600; color: var(--gris); }
+.zutabe-1 { width: 36%; vertical-align: top; padding-top: 10px; }
+.zutabe-2 { width: 64%; }
+
 .formularioa input[type="text"],
-.formularioa input[type="password"]
+.formularioa input[type="password"],
+.formularioa input[type="number"],
+.formularioa input[type="date"],
+.formularioa input[type="email"],
 .formularioa textarea,
 .formularioa select {
   width: 100%;
-  box-sizing: border-box;
-  padding: 8px;
-  border: 1px solid #c5ccd3;
-  border-radius: 6px;
-  font-size: 14px;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--tinta);
+  background: #fbfcfe;
+  border: 2px solid var(--linea);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
-.formularioa textarea { min-height: 80px; resize: vertical; }
 
-/* Botones */
-.botoia {
-  background: #2d7ff9;
+.formularioa input:focus,
+.formularioa textarea:focus,
+.formularioa select:focus {
+  background: #ffffff;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 5px rgba(45, 127, 249, 0.18);
+}
+
+.formularioa textarea { min-height: 96px; resize: vertical; }
+
+.formularioa input[type="file"] { width: 100%; font-size: 14px; color: var(--gris); }
+.formularioa input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 16px;
+  font-weight: 600;
   color: #ffffff;
+  background: linear-gradient(135deg, var(--azul), var(--violeta));
   border: none;
-  border-radius: 6px;
-  padding: 9px 18px;
-  font-size: 14px;
+  border-radius: 10px;
   cursor: pointer;
-  margin: 8px 8px 0 0;
 }
-.botoia:hover { background: #1b64cf; }
-.botoia-bigarrena { background: #7f8c8d; }
-.botoia-bigarrena:hover { background: #626e6f; }
 
-/* Mensajes */
-.mezuak { padding: 0; margin: 0 0 12px 0; list-style: none; }
-.mezu-ona   { color: #1e8449; background: #e8f6ee; padding: 8px 12px; border-radius: 6px; list-style: none; }
-.mezu-txarra { color: #c0392b; background: #fdecea; padding: 8px 12px; border-radius: 6px; list-style: none; }
+/* ---------- Botones ---------- */
+.botoia {
+  display: inline-block;
+  margin: 10px 10px 0 0;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--azul), var(--violeta));
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(45, 127, 249, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
 
-/* Buscador */
-.bilatzailea { display: flex; gap: 8px; align-items: center; }
+.botoia:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.07);
+  box-shadow: 0 16px 30px rgba(124, 77, 255, 0.45);
+}
+
+.botoia:active { transform: translateY(0); box-shadow: 0 6px 14px rgba(45, 127, 249, 0.35); }
+
+.botoia:focus-visible {
+  outline: 3px solid rgba(45, 127, 249, 0.45);
+  outline-offset: 3px;
+}
+
+.botoia-bigarrena {
+  color: #44546a;
+  background: #ffffff;
+  border: 2px solid var(--linea);
+  box-shadow: 0 4px 10px rgba(30, 50, 100, 0.08);
+}
+
+.botoia-bigarrena:hover {
+  color: var(--azul);
+  background: #ffffff;
+  border-color: var(--azul);
+  box-shadow: 0 10px 20px rgba(45, 127, 249, 0.2);
+}
+
+/* ---------- Mensajes ---------- */
+.mezuak { padding: 0; margin: 0 0 16px 0; list-style: none; }
+
+.mezu-ona,
+.mezu-txarra {
+  margin-bottom: 8px;
+  padding: 12px 16px 12px 44px;
+  list-style: none;
+  position: relative;
+  border-radius: 12px;
+  font-weight: 600;
+  animation: aparecer 0.35s ease both;
+}
+
+.mezu-ona   { color: var(--ok);    background: #e6f7ee; border-left: 5px solid var(--ok); }
+.mezu-txarra { color: var(--error); background: #fdecea; border-left: 5px solid var(--error); }
+
+.mezu-ona::before,
+.mezu-txarra::before {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+.mezu-ona::before   { content: "\2714"; }
+.mezu-txarra::before { content: "\26A0"; }
+
+/* ---------- Buscador ---------- */
+.bilatzailea { display: flex; gap: 10px; align-items: center; }
+
 .bilatzailea input[type="text"] {
   flex: 1;
-  padding: 8px;
-  border: 1px solid #c5ccd3;
-  border-radius: 6px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fbfcfe;
+  border: 2px solid var(--linea);
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-.bilatzailea .botoia { margin: 0; }
 
-/* Tabla */
-.taula { width: 100%; border-collapse: collapse; margin-top: 16px; }
-.taula-goiburua { background: #2d7ff9; color: #ffffff; padding: 10px; text-align: left; }
-.taula td { padding: 8px 10px; border-bottom: 1px solid #e1e5e9; }
-.lerro-1 { background: #ffffff; }
-.lerro-2 { background: #f1f6fd; }
+.bilatzailea input[type="text"]:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 5px rgba(45, 127, 249, 0.18);
+}
 
-/* Detalle de la oferta */
-.xehetasunak {
-  margin-top: 20px;
+.bilatzailea .botoia { margin: 0; border-radius: 999px; }
+
+/* ---------- Tabla ---------- */
+.taula {
+  width: 100%;
+  margin-top: 22px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(30, 50, 100, 0.15);
+}
+
+.taula-goiburua {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--azul), var(--violeta));
+}
+
+.taula td {
   padding: 12px 16px;
-  background: #f1f6fd;
-  border-left: 4px solid #2d7ff9;
-  border-radius: 6px;
+  border-bottom: 1px solid var(--linea);
+  transition: background 0.15s;
 }
-.xehetasunak td { padding: 4px 12px 4px 0; }
-.xehetasunak td:first-child { font-weight: 600; }
 
-/* Menú de inicio */
-.menua { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
-.menua .botoia { padding: 14px; font-size: 16px; margin: 0; width: 100%; }
+.taula tr:last-child td { border-bottom: none; }
 
-.xehetasunak img { max-width: 160px; border-radius: 6px; border: 1px solid #c5ccd3; }
+.lerro-1 { background: #ffffff; }
+.lerro-2 { background: var(--suave); }
+.taula tbody tr:hover td { background: #e3edff; }
+
+.taula a { color: var(--azul); font-weight: 600; text-decoration: none; }
+.taula a:hover { color: var(--violeta); text-decoration: underline; }
+
+/* ---------- Detalle de la oferta ---------- */
+.xehetasunak {
+  margin-top: 24px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #f3f7ff, #f8f1ff);
+  border-left: 6px solid var(--violeta);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(124, 77, 255, 0.15);
+  animation: aparecer 0.45s ease both;
+}
+
+.xehetasunak td { padding: 6px 14px 6px 0; }
+.xehetasunak td:first-child { font-weight: 700; color: var(--gris); }
+
+.xehetasunak img {
+  max-width: 180px;
+  border-radius: 14px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 24px rgba(30, 50, 100, 0.25);
+  transition: transform 0.25s ease;
+}
+.xehetasunak img:hover { transform: scale(1.06) rotate(-1deg); }
+
+/* ---------- Menú de inicio ---------- */
+.menua { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+
+.menua .botoia {
+  width: 100%;
+  margin: 0;
+  padding: 18px;
+  font-size: 1.05rem;
+  border-radius: 16px;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+  body { padding: 20px 10px; }
+  .orria { padding: 24px 20px 28px; border-radius: 18px; }
+  .orria h2 { font-size: 1.6rem; }
+  .formularioa, .formularioa tbody, .formularioa tr, .formularioa td { display: block; width: 100%; }
+  .zutabe-1 { padding-top: 0; }
+  .bilatzailea { flex-direction: column; align-items: stretch; }
+  .taula { display: block; overflow-x: auto; }
+}
+
+/* ---------- Accesibilidad: sin animaciones si el usuario lo pide ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
