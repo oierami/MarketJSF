@@ -1,0 +1,39 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+  <title>Eskaintzak bilatu</title>
+  <h:outputStylesheet library="css" name="estiloak.css"/>
+</h:head>
+<h:body>
+  <div class="orria orria-zabala">
+    <h2>DESKRIBAPENAK kontsultatu</h2>
+    <h:form>
+      <h:messages styleClass="mezuak" infoClass="mezu-ona" errorClass="mezu-txarra"/>
+
+      <div class="proba">
+        <h:inputText value="#{proba.testua}"/>
+        <h:commandButton value="Bilatu" action="#{proba.bilatu}" styleClass="botoia"/>
+      </div>
+
+      <h:dataTable value="#{proba.eskaintzak}" var="e"
+                   rendered="#{not empty proba.eskaintzak}"
+                   styleClass="taula" headerClass="taula-goiburua"
+                   rowClasses="lerro-1,lerro-2">
+        <h:column><f:facet name="header">Deskripzioa</f:facet>#{e.description}</h:column>
+        <h:column><f:facet name="header">Prezioa</f:facet>#{e.price}</h:column>
+        <h:column><f:facet name="header">Argitaratze eguna</f:facet>
+          <h:outputText value="#{e.publicationDate}">
+            <f:convertDateTime pattern="yyyy/MM/dd"/>
+          </h:outputText>
+        </h:column>
+        <h:column>
+          <h:commandButton value="Ikusi" action="#{proba.ikusi(e)}" styleClass="botoia"/>
+        </h:column>
+      </h:dataTable>
+
+      <h:button value="Itxi" outcome="index" styleClass="botoia botoia-bigarrena"/>
+    </h:form>
+  </div>
+</h:body>
+</html>

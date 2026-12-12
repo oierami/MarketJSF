@@ -129,5 +129,11 @@ public class BLFacadeImplementation  implements BLFacade {
  		}
  	}
     
+	public List<Sale> getDeskribapenakProba(String desc){
+		dbManager.open();
+		List<Sale>  rides=dbManager.getDeskribapenakProba(desc);
+		dbManager.close();
+		return rides;
+	}
 }
 

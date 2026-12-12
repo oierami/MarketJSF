@@ -6,7 +6,7 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
-/** Saioan logeatuta dagoen saltzailearen datuak gordetzen ditu. */
+/** Clauderen laguntzarekin */
 @Named("saioa")
 @SessionScoped
 public class SaioaBean implements Serializable {
@@ -29,7 +29,6 @@ public class SaioaBean implements Serializable {
 		return "index?faces-redirect=true";
 	}
 
-	/** <f:viewAction> bidez erabiltzen da: logeatu gabe badago, saioa hasteko orrira. */
 	public String requireLogin() {
 		return isLogeatuta() ? null : "saioaHasi?faces-redirect=true";
 	}

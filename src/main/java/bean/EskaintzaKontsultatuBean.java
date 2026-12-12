@@ -32,6 +32,7 @@ public class EskaintzaKontsultatuBean implements Serializable {
         this.argazkia = kargatuArgazkia(e);
     }
 
+    /*Claude erabiliz*/
     private String kargatuArgazkia(Sale e) {
         if (e == null || e.getFile() == null) return null;
         try {

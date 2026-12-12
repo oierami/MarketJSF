@@ -1,6 +1,5 @@
 /* =========================================================
-   Market · estiloak.css
-   Mantiene todos los nombres de clase que ya usan las páginas.
+   Claude bidez egina
    ========================================================= */
 
 :root {
@@ -19,7 +18,7 @@
 
 * { box-sizing: border-box; }
 
-/* ---------- Fondo animado ---------- */
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -71,7 +70,7 @@ body::after  { width: 420px; height: 420px; bottom: -140px; right: -120px; backg
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* ---------- Títulos ---------- */
+
 .orria h2 {
   margin: 0 0 24px 0;
   font-size: 2rem;
@@ -151,7 +150,7 @@ body::after  { width: 420px; height: 420px; bottom: -140px; right: -120px; backg
   cursor: pointer;
 }
 
-/* ---------- Botones ---------- */
+
 .botoia {
   display: inline-block;
   margin: 10px 10px 0 0;
@@ -224,7 +223,7 @@ body::after  { width: 420px; height: 420px; bottom: -140px; right: -120px; backg
 .mezu-ona::before   { content: "\2714"; }
 .mezu-txarra::before { content: "\26A0"; }
 
-/* ---------- Buscador ---------- */
+
 .bilatzailea { display: flex; gap: 10px; align-items: center; }
 
 .bilatzailea input[type="text"] {
@@ -306,7 +305,7 @@ body::after  { width: 420px; height: 420px; bottom: -140px; right: -120px; backg
 }
 .xehetasunak img:hover { transform: scale(1.06) rotate(-1deg); }
 
-/* ---------- Menú de inicio ---------- */
+
 .menua { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
 
 .menua .botoia {
@@ -317,7 +316,7 @@ body::after  { width: 420px; height: 420px; bottom: -140px; right: -120px; backg
   border-radius: 16px;
 }
 
-/* ---------- Móvil ---------- */
+
 @media (max-width: 600px) {
   body { padding: 20px 10px; }
   .orria { padding: 24px 20px 28px; border-radius: 18px; }
@@ -328,7 +327,7 @@ body::after  { width: 420px; height: 420px; bottom: -140px; right: -120px; backg
   .taula { display: block; overflow-x: auto; }
 }
 
-/* ---------- Accesibilidad: sin animaciones si el usuario lo pide ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

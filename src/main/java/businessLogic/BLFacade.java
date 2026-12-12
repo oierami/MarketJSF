@@ -69,7 +69,9 @@ public interface BLFacade  {
 				throws UserAlreadyExistException, ParamNullException;
 
 		Seller login(String email, String password);
+		
 	
+		public List<Sale> getDeskribapenakProba(String desc);
 
 	
 }

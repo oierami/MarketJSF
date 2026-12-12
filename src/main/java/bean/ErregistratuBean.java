@@ -20,6 +20,7 @@ public class ErregistratuBean {
 	@Inject
 	private SaioaBean saioa;
 
+	//Clauderen laguntzarekin.
 	public String erregistratu() {
 		if (pasahitza == null || !pasahitza.equals(pasahitza2)) {
 			errorea("Pasahitzak ez datoz bat");
@@ -27,7 +28,7 @@ public class ErregistratuBean {
 		}
 		try {
 			Seller s = FacadeBean.getBusinessLogic().registerSeller(email, izena, pasahitza);
-			saioa.hasi(s.getEmail(), s.getName()); // erregistratu eta saioa hasi
+			saioa.hasi(s.getEmail(), s.getName());
 			return "index?faces-redirect=true";
 		} catch (UserAlreadyExistException | ParamNullException e) {
 			errorea(e.getMessage());

@@ -1,0 +1,44 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+  <title>Eskaintzak bilatu</title>
+  <h:outputStylesheet library="css" name="estiloak.css"/>
+</h:head>
+<h:body>
+  <div class="orria orria-zabala">
+    <h2>PRODUKTUAREN DESKRIBAPENA</h2>
+    <h:form>
+      <h:messages styleClass="mezuak" infoClass="mezu-ona" errorClass="mezu-txarra"/>
+
+      <h:panelGrid columns="2" styleClass="xehetasunak"
+                   rendered="#{not empty proba2.hautatutakoa}">
+        <h:outputText value="Tituloa"/>
+        <h:outputText value="#{proba2.hautatutakoa.title}"/>
+
+        <h:outputText value="Deskripzioa"/>
+        <h:outputText value="#{proba2.hautatutakoa.description}"/>
+
+        <h:outputText value="Prezioa"/>
+        <h:outputText value="#{proba2.hautatutakoa.price}"/>
+
+        <h:outputText value="Egoera"/>
+        <h:outputText value="#{proba2.hautatutakoa.status == 0 ? 'Berria' : (proba2.hautatutakoa.status == 1 ? 'Oso ondo' : 'Erabilia')}"/>
+
+        <h:outputText value="Argitaratze eguna"/>
+        <h:outputText value="#{proba2.hautatutakoa.publicationDate}">
+          <f:convertDateTime pattern="yyyy/MM/dd"/>
+        </h:outputText>
+
+        <h:outputText value="Argazkia" rendered="#{not empty proba2.argazkia}"/>
+        <h:panelGroup rendered="#{not empty proba2.argazkia}">
+          <img src="data:image/png;base64,#{proba2.argazkia}"
+               alt="#{proba2.hautatutakoa.title}"/>
+        </h:panelGroup>
+      </h:panelGrid>
+
+      <h:button value="Itxi" outcome="index" styleClass="botoia botoia-bigarrena"/>
+    </h:form>
+  </div>
+</h:body>
+</html>

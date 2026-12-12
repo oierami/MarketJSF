@@ -209,4 +209,11 @@ public class DataAccess {
 			db.close();
 		System.out.println("DataAcess closed");
 	}
+	
+	public List<Sale> getDeskribapenakProba(String from) {
+		System.out.println(">> DataAccess: getDeskribapenakProba=> from= " + from);
+		TypedQuery<Sale> query = db.createQuery("SELECT s FROM Sale s WHERE s.description LIKE ?1", Sale.class);
+		query.setParameter(1, "%" + from + "%");
+		return new ArrayList<Sale>(query.getResultList());
+	}
 }
